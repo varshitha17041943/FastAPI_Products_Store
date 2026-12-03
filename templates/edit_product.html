@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-card">
+    <h2>Edit Product #{{ product.product_id }}</h2>
+
+    {% if error %}
+        <div class="alert-error">{{ error }}</div>
+    {% endif %}
+
+    <form action="/edit_product/{{ product.product_id }}" method="post">
+        <div class="form-group">
+            <label for="name">Product Name</label>
+            <input id="name" type="text" name="product_name" value="{{ product.product_name }}" maxlength="100" required />
+        </div>
+        <div class="form-group">
+            <label for="price">Price (₹)</label>
+            <input id="price" type="number" name="product_price" value="{{ product.product_price }}" min="0.01" step="0.01" required />
+        </div>
+        <div class="form-group">
+            <label for="image_url">Product Image URL (Optional)</label>
+            <input id="image_url" type="url" name="product_image_url" value="{{ product.product_image_url or '' }}" maxlength="500" />
+        </div>
+        <div style="display: flex; gap: 0.8rem;">
+            <button type="submit" class="btn" style="flex: 1;">Save Changes</button>
+            <a href="/products" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

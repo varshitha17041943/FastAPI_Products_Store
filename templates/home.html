@@ -1,16 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Store</title>
-</head>
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <h1>Welcome to TechMart Product Store</h1>
+    <p>Discover electronics, accessories, and everyday essentials. Currently managing <strong>{{ total_products }}</strong> products in inventory.</p>
+    <div class="hero-actions">
+        <a href="/products" class="btn btn-light">Browse Full Catalog</a>
+        <a href="/addproducts" class="btn">Add New Product</a>
+    </div>
+</div>
 
-<body>
-    <h1>Welcome to the Product Store</h1>
-    <p>Discover electronics, accessories, and more.</p>
-    <a href="/products">View Products</a>
-    <a href="/addproducts">Add Product</a>
-    <br><br>
-</body>
-</html>
+{% if featured %}
+<h2 style="margin-bottom: 1.2rem;">Recently Added Products</h2>
+<div class="products-grid">
+    {% for product in featured %}
+    <div class="product-card">
+        <div class="product-img-box">
+            {% if product.product_image_url %}
+                <img src="{{ product.product_image_url }}" alt="{{ product.product_name }}">
+            {% else %}
+                <span class="no-image">No Image Available</span>
+            {% endif %}
+        </div>
+        <div class="product-body">
+            <div>
+                <div class="product-id">ID: #{{ product.product_id }}</div>
+                <div class="product-title">{{ product.product_name }}</div>
+                <div class="product-price">₹{{ "%.2f"|format(product.product_price) }}</div>
+            </div>
+            <a href="/products" class="btn btn-sm">View in Catalog</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
